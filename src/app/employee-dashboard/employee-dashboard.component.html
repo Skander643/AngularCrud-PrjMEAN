@@ -19,18 +19,23 @@
     </thead>    
 
     <tbody>
-    <tr>
-        <td>1</td>
-        <td>Slim</td>
-        <td>Chouchane</td>
-        <td>Salim&#64;gmail.com</td>
-        <td>999999999</td>
-        <td>TND 2100</td>
+    <tr *ngFor="let row of employeeData; let i = index">
+    <td>{{ i + 1 }}</td>
+    <td>{{ row.firstName }}</td>
+    <td>{{ row.lastName }}</td> 
+    <td>{{ row.email }}</td>
+    <td>{{ row.mobile }}</td>
+    <td>{{ row.mobile }}</td>
     <td>
-        <button class="btn btn-info">Edit</button>
-        <button class="btn btn-danger">Delete</button>
+        <button 
+        type="button"
+  class="btn btn-info"
+  data-toggle="modal" 
+  data-target="#staticBackdrop" (click)="onEdit(row)"> Edit
+</button>
+        <button class="btn btn-danger" (click)="deleteEmployee(row)">Delete</button>
     </td>
-    </tr>
+</tr>
 </tbody>
 </table>
 
@@ -52,36 +57,35 @@ label="Close">
 </button>
 </div>
 <div class="modal-body">
-<form>
+<form [formGroup] = "formValue">
 <div class="mb-3">
 <label for="FirstName" class="form-label">First Name</label>
-<input type="text" class="form-control" id="fm">
+<input type="text" class="form-control" formControlName="firstName" id="fistName">
 </div>
 <div class="mb-3">
 <label for="LastName" class="form-label">Last Name</label>
 
-<input type="text" class="form-control" id="lm">
+<input type="text" class="form-control" formControlName="lastName" id="lastName">
 </div>
 <div class="mb-3">
 <label for="email" class="form-label">Email</label>
-<input type="email" class="form-control" id="email">
+<input type="email" class="form-control" formControlName="email" id="email">
 </div>
 <div class="mb-3">
 <label for="LastName" class="form-label">Mobile Number</label>
-<input type="text" class="form-control" id="mn">
+<input type="text" class="form-control" formControlName="mobile" id="mobile">
 </div>
 <div class="mb-3">
 <label for="salary" class="form-label">Salary</label>
-<input type="text" class="form-control" id="salary">
+<input type="text" class="form-control" formControlName="salary" id="salary">
 </div>
 </form>
 </div>
 <div class="modal-footer">
 
-<button type="button" class="btn btn-secondary" data-
-dismiss="modal">Close</button>
-
-<button type="button" class="btn btn-primary">Add</button>
+<button type="button" class="btn btn-secondary" data-dismiss="modal" >Close</button>
+<button type="button" (click)="postEmployeeDetails()" class="btn btn-primary">Add</button>
+<button type="button" (click)="updateEmployeeDetails()" class="btn btn-warning">Update</button>
 </div>
 </div>
 </div>
